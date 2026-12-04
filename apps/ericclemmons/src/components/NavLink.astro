@@ -1,0 +1,14 @@
+---
+interface Props {
+  href: string
+}
+
+const { href } = Astro.props
+---
+
+<a
+  href={href}
+  class="transition hover:text-amber-700 dark:hover:text-amber-400"
+>
+  <slot />
+</a>

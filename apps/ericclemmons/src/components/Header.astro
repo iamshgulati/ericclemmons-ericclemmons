@@ -1,0 +1,34 @@
+---
+import Container from '@/components/Container.astro'
+import ModeToggle from '@/components/Header/ModeToggle.astro'
+import { navLinks } from '@/lib/navLinks'
+
+const pathname = Astro.url.pathname
+
+function isActive(href: string) {
+  return href === '/' ? pathname === '/' : pathname.startsWith(href)
+}
+---
+
+<header class="relative z-50 font-satoshi">
+  <Container className="pt-8 pb-4">
+    <div class="flex items-center justify-between">
+      <nav class="flex gap-4 text-sm font-medium text-zinc-700 dark:text-zinc-300 sm:gap-6">
+        {navLinks.map(({ href, label }) => (
+          <a
+            href={href}
+            class:list={[
+              'transition-colors',
+              isActive(href)
+                ? 'text-amber-700 dark:text-amber-400'
+                : 'hover:text-amber-700 dark:hover:text-amber-400',
+            ]}
+          >
+            {label}
+          </a>
+        ))}
+      </nav>
+      <ModeToggle />
+    </div>
+  </Container>
+</header>

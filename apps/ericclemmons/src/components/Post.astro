@@ -1,0 +1,25 @@
+---
+import { Card } from '@/components/Card'
+import { formatDate } from '@/lib/formatDate'
+import type { CollectionEntry } from 'astro:content'
+import * as timeago from 'timeago.js'
+
+interface Props {
+  post: CollectionEntry<'blog'>
+}
+
+const { post } = Astro.props
+---
+
+<Card as="article">
+  <Card.Title href={`/blog/${post.id}`}>{post.data.title}</Card.Title>
+  <Card.Eyebrow
+    as="time"
+    dateTime={formatDate(post.data.date)}
+    title={formatDate(post.data.date)}
+    decorate
+  >
+    {formatDate(post.data.date)} ({timeago.format(post.data.date)})
+  </Card.Eyebrow>
+  <Card.Description>{post.data.summary}</Card.Description>
+</Card>

@@ -1,0 +1,181 @@
+---
+import '@/styles/global.css'
+import Footer from '@/components/Footer.astro'
+import Header from '@/components/Header.astro'
+
+const {
+  title = 'Home',
+  description = "I'm Eric Clemmons, an engineering leader specializing in autonomous, outcome-driven remote teams with over 17 years of experience as an open-source JavaScript/Node.js developer focused on UX & DX.",
+} = Astro.props
+const { href, origin } = Astro.url
+---
+
+<html class="h-full antialiased" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+
+    <title>{[title, 'Eric Clemmons'].filter(Boolean).join(' / ')}</title>
+    <meta name="description" content={description} />
+
+    <meta
+      property="og:title"
+      content={`${title} / Eric Clemmons`}
+    />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={href} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="ericclemmons.com" />
+    <meta
+      property="og:image"
+      content={`${origin}/api/og.png?title=${encodeURIComponent(title)}`}
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content={href} />
+    <meta property="twitter:title" content={title} />
+    <meta property="twitter:description" content={description} />
+    <meta
+      property="twitter:image"
+      content={`${origin}/api/og.png?title=${encodeURIComponent(title)}`}
+    />
+    <meta name="twitter:label1" content="Written by" />
+    <meta name="twitter:data1" content="Eric Clemmons" />
+
+    <script>
+      let darkModeMediaQuery = window.matchMedia('(prefers-color-scheme: dark)')
+
+      updateMode()
+      darkModeMediaQuery.addEventListener(
+        'change',
+        updateModeWithoutTransitions
+      )
+      window.addEventListener('storage', updateModeWithoutTransitions)
+
+      function updateMode() {
+        let isSystemDarkMode = darkModeMediaQuery.matches
+        let isDarkMode =
+          window.localStorage.isDarkMode === 'true' ||
+          (!('isDarkMode' in window.localStorage) && isSystemDarkMode)
+
+        if (isDarkMode) {
+          document.documentElement.classList.add('dark')
+        } else {
+          document.documentElement.classList.remove('dark')
+        }
+
+      }
+
+      function disableTransitionsTemporarily() {
+        document.documentElement.classList.add('[&_*]:!transition-none')
+        window.setTimeout(() => {
+          document.documentElement.classList.remove('[&_*]:!transition-none')
+        }, 0)
+      }
+
+      function updateModeWithoutTransitions() {
+        disableTransitionsTemporarily()
+        updateMode()
+      }
+    </script>
+    <link href="/favicon.png" rel="icon" type="image/png" />
+    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700&f[]=zodiak@400,500,600,700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style is:global>
+      :root {
+        --pixel-color: rgba(0, 0, 0, 0.04);
+      }
+      .dark {
+        --pixel-color: rgba(255, 255, 255, 0.06);
+      }
+
+      /* Scroll-triggered entrance */
+      @keyframes enter {
+        from {
+          opacity: 0;
+          transform: translateY(12px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      [data-enter] {
+        opacity: 0;
+      }
+
+      [data-enter].is-visible {
+        animation: enter 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+        animation-delay: var(--enter-delay, 0ms);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        [data-enter] {
+          opacity: 1;
+        }
+        [data-enter].is-visible {
+          animation: none;
+          opacity: 1;
+        }
+      }
+    </style>
+
+  </head>
+  <body class="flex h-full flex-col bg-zinc-50 dark:bg-zinc-950">
+    <div class="fixed inset-0 flex justify-center md:px-8">
+      <div class="flex w-full max-w-7xl">
+        <div
+          class="relative w-full overflow-hidden bg-white ring-1 ring-zinc-100 dark:bg-zinc-900 dark:ring-zinc-300/20"
+        >
+          <!-- Pixel dither gutters — left and right -->
+          <div
+            class="pointer-events-none absolute inset-y-0 left-0 w-[200px]"
+            style="background-image: repeating-conic-gradient(var(--pixel-color) 0% 25%, transparent 0% 50%); background-size: 4px 4px; mask-image: linear-gradient(to right, black 20%, transparent 100%);"
+          ></div>
+          <div
+            class="pointer-events-none absolute inset-y-0 right-0 w-[200px]"
+            style="background-image: repeating-conic-gradient(var(--pixel-color) 0% 25%, transparent 0% 50%); background-size: 4px 4px; mask-image: linear-gradient(to left, black 20%, transparent 100%);"
+          ></div>
+        </div>
+      </div>
+    </div>
+    <div class="relative">
+      <Header />
+
+      <main>
+        <slot />
+      </main>
+
+      <Footer />
+    </div>
+
+    <script>
+      // Scroll-triggered entrances
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible')
+            observer.unobserve(entry.target)
+          }
+        })
+      }, { threshold: 0.08, rootMargin: '0px 0px -32px 0px' })
+
+      document.querySelectorAll('[data-enter]').forEach(el => observer.observe(el))
+
+      // For fellow devs
+      console.log(
+        '%c\u00b7 ericclemmons.com',
+        'font-size: 13px; font-weight: 600; color: #f59e0b; padding: 4px 0;'
+      )
+      console.log(
+        '%cAstro \u00b7 React \u00b7 Tailwind \u00b7 Cloudflare\nView source: github.com/ericclemmons',
+        'font-size: 11px; color: #71717a;'
+      )
+    </script>
+  </body>
+</html>
