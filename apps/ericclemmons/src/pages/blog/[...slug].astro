@@ -16,6 +16,8 @@ const post = (await getEntry(
   slug as string,
 )) as CollectionEntry<'blog'>
 
+if (post.data.href) return Astro.redirect(post.data.href)
+
 const { Content, headings } = await render(post)
 ---
 

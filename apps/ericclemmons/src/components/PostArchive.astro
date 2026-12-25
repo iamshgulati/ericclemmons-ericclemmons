@@ -1,5 +1,6 @@
 ---
 import { formatDate, numDate, groupByYear } from '@/lib/formatDate'
+import { postHref } from '@/lib/getPosts'
 import type { CollectionEntry } from 'astro:content'
 
 interface Props {
@@ -21,7 +22,7 @@ const { years, byYear } = groupByYear(posts)
         <div>
           {byYear[year].map((post) => (
             <a
-              href={`/blog/${post.id}`}
+              href={postHref(post)}
               class="group flex items-baseline gap-4 py-2 transition-colors"
             >
               <time

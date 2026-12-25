@@ -7,6 +7,8 @@ const blog = defineCollection({
   schema: z.object({
     category: z.enum(['astro', 'webpack']).optional(),
     date: z.coerce.date(),
+    // Where the post lives, when it isn't /blog/<id>.
+    href: z.string().optional(),
     summary: z.string().optional(),
     tags: z.array(z.string()).default([]),
     title: z.string(),

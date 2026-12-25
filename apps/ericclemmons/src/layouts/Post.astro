@@ -3,7 +3,7 @@ import Container from '@/components/Container.astro'
 import Prose from '@/components/Prose.astro'
 import Layout from '@/layouts/Spotlight.astro'
 import { formatDate } from '@/lib/formatDate'
-import { getPosts } from '@/lib/getPosts'
+import { getPosts, postHref } from '@/lib/getPosts'
 import type { CollectionEntry } from 'astro:content'
 
 interface Props {
@@ -111,7 +111,7 @@ const tocHeadings = headings.filter((h) => h.depth === 2)
         {
           previousPost ? (
             <a
-              href={`/blog/${previousPost.id}`}
+              href={postHref(previousPost)}
               class="group flex max-w-[45%] flex-col"
             >
               <span class="text-xs text-zinc-400 dark:text-zinc-500">
@@ -128,7 +128,7 @@ const tocHeadings = headings.filter((h) => h.depth === 2)
         {
           nextPost ? (
             <a
-              href={`/blog/${nextPost.id}`}
+              href={postHref(nextPost)}
               class="group flex max-w-[45%] flex-col items-end text-right"
             >
               <span class="text-xs text-zinc-400 dark:text-zinc-500">
